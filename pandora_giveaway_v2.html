@@ -1,0 +1,92 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400;700&display=swap');
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Lato',sans-serif;background:#0d0008;min-height:100vh;overflow-x:hidden;}
+.page{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2rem;position:relative;overflow:hidden;}
+.bg-glow{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(180,30,90,0.25) 0%,rgba(100,0,50,0.12) 50%,transparent 70%);pointer-events:none;}
+.logo{font-family:'Playfair Display',serif;color:#ff85b3;font-size:1.1rem;letter-spacing:8px;text-transform:uppercase;margin-bottom:3rem;opacity:0.9;position:relative;z-index:2;}
+.badge{display:inline-block;background:rgba(255,133,179,0.12);border:1px solid rgba(255,133,179,0.3);color:#ff85b3;font-size:0.7rem;letter-spacing:3px;text-transform:uppercase;padding:6px 18px;border-radius:50px;margin-bottom:1.5rem;position:relative;z-index:2;}
+.headline{font-family:'Playfair Display',serif;font-size:clamp(2.8rem,7vw,5.5rem);color:#fff;text-align:center;line-height:1.05;margin-bottom:0.5rem;position:relative;z-index:2;}
+.amount{font-family:'Playfair Display',serif;font-size:clamp(4rem,12vw,9rem);color:#ff85b3;text-align:center;line-height:1;font-weight:600;margin-bottom:0.2rem;position:relative;z-index:2;text-shadow:0 0 80px rgba(255,133,179,0.3);}
+.sub{color:rgba(255,182,213,0.5);font-size:0.85rem;letter-spacing:4px;text-transform:uppercase;text-align:center;margin-bottom:3.5rem;position:relative;z-index:2;}
+.card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,133,179,0.15);border-radius:20px;padding:2.5rem 2rem;width:100%;max-width:420px;backdrop-filter:blur(20px);position:relative;z-index:2;}
+.step{display:none;}.step.active{display:block;}
+.q{font-family:'Playfair Display',serif;font-size:1.2rem;color:#fff;margin-bottom:0.4rem;text-align:center;}
+.q-sub{font-size:0.82rem;color:rgba(255,182,213,0.5);text-align:center;margin-bottom:1.8rem;font-weight:300;}
+.prog{display:flex;justify-content:center;gap:8px;margin-bottom:2rem;}
+.prog span{width:28px;height:3px;border-radius:2px;background:rgba(255,133,179,0.2);transition:all 0.3s;}
+.prog span.on{background:#ff85b3;}
+.btn-row{display:flex;flex-direction:column;gap:10px;}
+.btn-y{padding:15px;border-radius:50px;border:none;background:linear-gradient(135deg,#ff85b3,#c94070);color:#fff;font-family:'Lato',sans-serif;font-size:0.9rem;font-weight:700;letter-spacing:1px;cursor:pointer;transition:all 0.2s;}
+.btn-y:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(201,64,112,0.5);}
+.btn-n{padding:15px;border-radius:50px;border:1px solid rgba(255,133,179,0.2);background:transparent;color:rgba(255,182,213,0.6);font-family:'Lato',sans-serif;font-size:0.9rem;cursor:pointer;transition:all 0.2s;letter-spacing:1px;}
+.btn-n:hover{border-color:#ff85b3;color:#ff85b3;}
+.countries{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:1.5rem;}
+.flag-btn{padding:13px 10px;border-radius:12px;border:1px solid rgba(255,133,179,0.18);background:rgba(255,133,179,0.04);color:rgba(255,182,213,0.75);cursor:pointer;font-family:'Lato',sans-serif;font-size:0.85rem;transition:all 0.2s;text-align:center;}
+.flag-btn:hover{background:rgba(255,133,179,0.15);border-color:#ff85b3;color:#fff;}
+.stop-wrap,.win-wrap{text-align:center;padding:0.5rem 0;}
+.stop-wrap h3{font-family:'Playfair Display',serif;color:#fff;font-size:1.3rem;margin-bottom:0.6rem;}
+.stop-wrap p{color:rgba(255,182,213,0.5);font-size:0.85rem;line-height:1.7;}
+.win-wrap h3{font-family:'Playfair Display',serif;color:#ff85b3;font-size:1.4rem;margin-bottom:0.6rem;}
+.win-wrap p{color:rgba(255,182,213,0.65);font-size:0.85rem;line-height:1.7;margin-bottom:1.5rem;}
+.icon{font-size:2rem;margin-bottom:1rem;display:block;}
+.divider{width:40px;height:1px;background:rgba(255,133,179,0.25);margin:1rem auto;}
+.claim-btn{display:inline-block;padding:15px 36px;border-radius:50px;background:linear-gradient(135deg,#ff85b3,#c94070);color:#fff;font-family:'Lato',sans-serif;font-size:0.9rem;font-weight:700;letter-spacing:1px;text-decoration:none;transition:all 0.2s;cursor:pointer;border:none;}
+.claim-btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(201,64,112,0.5);}
+.coming-soon{display:inline-block;margin-top:0.5rem;font-size:0.75rem;color:rgba(255,133,179,0.4);letter-spacing:2px;text-transform:uppercase;}
+</style>
+
+<div class="page">
+  <div class="bg-glow"></div>
+  <div class="badge">Exclusive Giveaway</div>
+  <div class="logo">✦ &nbsp; P A N D O R A &nbsp; ✦</div>
+  <div class="headline">Win a Pandora</div>
+  <div class="amount">$500</div>
+  <div class="sub">Gift Card &nbsp;·&nbsp; Limited Entries</div>
+
+  <div class="card">
+    <div class="prog" id="prog">
+      <span class="on"></span>
+      <span id="p1"></span>
+    </div>
+
+    <div class="step active" id="s1">
+      <div class="q">Where are you from?</div>
+      <div class="q-sub">This giveaway is available in select countries only.</div>
+      <div class="countries">
+        <div class="flag-btn" onclick="goYes()">🇺🇸 United States</div>
+        <div class="flag-btn" onclick="goYes()">🇬🇧 United Kingdom</div>
+        <div class="flag-btn" onclick="goYes()">🇨🇦 Canada</div>
+        <div class="flag-btn" onclick="goYes()">🇦🇺 Australia</div>
+      </div>
+      <button class="btn-n" onclick="goStop()">My country isn't listed</button>
+    </div>
+
+    <div class="step" id="sYes">
+      <div class="win-wrap">
+        <span class="icon">🎉</span>
+        <h3>You're eligible!</h3>
+        <div class="divider"></div>
+        <p>Great news — you qualify for the $500 Pandora Gift Card Giveaway. Click below to claim your entry.</p>
+        <a class="claim-btn" href="#" id="claimLink" target="_blank">Claim My Entry</a>
+        <div class="coming-soon">Link coming soon</div>
+      </div>
+    </div>
+
+    <div class="step" id="sStop">
+      <div class="stop-wrap">
+        <span class="icon">🌍</span>
+        <h3>Not available in your region</h3>
+        <div class="divider"></div>
+        <p>This offer is only available for residents of the US, UK, Canada, and Australia. Stay tuned for future giveaways!</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function show(id){document.querySelectorAll('.step').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');}
+function goYes(){show('sYes');document.getElementById('p1').classList.add('on');}
+function goStop(){document.getElementById('prog').style.display='none';show('sStop');}
+</script>
